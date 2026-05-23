@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Legend ✨</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(-45deg,#061421,#0d2940,#173f5f,#0a1a2a);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+  display:flex;
+  flex-direction:column;
+  perspective:1200px;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* 🌟 TOP */
+.topbar{
+  height:60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:gold;
+  font-weight:bold;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+}
+
+/* 📱 MAIN */
+.main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* 🎵 buttons */
+.btn{
+  position:absolute;
+  left:15px;
+  padding:10px 14px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  z-index:10;
+}
+
+.music-btn{top:15px;background:gold;}
+.share-btn{top:70px;background:#4dd2ff;}
+
+/* 🌙 MOON */
+.moon{
+  position:absolute;
+  top:40px;
+  right:60px;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:gold;
+  box-shadow:0 0 40px gold,0 0 120px orange;
+  animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* ✨ CARD LEGEND */
+.card{
+  width:92%;
+  max-width:650px;
+  padding:50px;
+  text-align:center;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(25px);
+  border-radius:40px;
+  border:1px solid rgba(255,255,255,0.25);
+
+  color:white;
+  position:relative;
+  overflow:hidden;
+
+  transform-style:preserve-3d;
+  transition:transform 0.1s linear;
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.5),
+    0 100px 200px rgba(0,0,0,0.7);
+}
+
+/* shine */
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent);
+  transform:skewX(-20deg);
+  animation:shine 6s infinite;
+}
+
+@keyframes shine{
+  0%{left:-120%}
+  100%{left:120%}
+}
+
+/* 👤 */
+.profile{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid gold;
+  box-shadow:0 0 35px gold;
+  margin-bottom:20px;
+}
+
+/* 🌟 TITLE */
+h1{
+  font-size:44px;
+  color:gold;
+  margin-bottom:15px;
+  animation:pulse 2s infinite;
+  text-shadow:0 0 20px gold,0 0 40px orange;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+/* ✨ TYPE TEXT */
+.text{
+  font-size:20px;
+  min-height:90px;
+  line-height:1.8;
+}
+
+/* ❤️ */
+.small{
+  margin-top:20px;
+  color:#ffe082;
+  font-size:22px;
+}
+
+/* ⭐ particles */
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:0.6;
+  animation:move 6s infinite linear;
+}
+
+@keyframes move{
+  from{transform:translateY(0)}
+  to{transform:translateY(-100vh)}
+}
+
+/* canvas */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="topbar">🌙 Eid Legend Experience ✨</div>
+
+<button class="btn music-btn" onclick="toggleMusic()">🎵</button>
+<button class="btn share-btn" onclick="share()">📤</button>
+
+<div class="main">
+
+  <div class="moon"></div>
+
+  <div class="card">
+    <img src="photo.jpg" class="profile">
+
+    <h1>🌙 عيد مبارك سعيد</h1>
+
+    <div class="text" id="text"></div>
+
+    <div class="small">❤️ كل عام وأنتم بخير ❤️</div>
+  </div>
+
+</div>
+
+<audio id="music" src="eid-music.mp3" loop></audio>
+
+<script>
+
+/* 🎵 music */
+let playing=false;
+const music=document.getElementById("music");
+
+function toggleMusic(){
+  if(!playing){
+    music.play().catch(()=>{});
+    playing=true;
+  }else{
+    music.pause();
+    playing=false;
+  }
+}
+
+/* 📤 share */
+function share(){
+  navigator.share?.({
+    title:"Eid Legend",
+    text:"عيد مبارك سعيد 🌙✨",
+    url:location.href
+  });
+}
+
+/* ⭐ particles background */
+for(let i=0;i<80;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.top=Math.random()*100+"vh";
+  p.style.animationDuration=(Math.random()*5+3)+"s";
+  document.body.appendChild(p);
+}
+
+/* 🎆 fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+class P{
+  constructor(x,y){
+    this.x=x;
+    this.y=y;
+    this.vx=(Math.random()-0.5)*6;
+    this.vy=(Math.random()-0.5)*6;
+    this.life=80;
+    this.color=["gold","white","#ff4d4d","#4dd2ff"][Math.random()*4|0];
+  }
+  update(){
+    this.x+=this.vx;
+    this.y+=this.vy;
+    this.life--;
+  }
+  draw(){
+    ctx.globalAlpha=this.life/80;
+    ctx.fillStyle=this.color;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,2,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function boom(){
+  let x=Math.random()*innerWidth;
+  let y=Math.random()*innerHeight/2;
+  for(let i=0;i<30;i++) particles.push(new P(x,y));
+}
+
+function loop(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles.forEach((p,i)=>{
+    p.update();
+    p.draw();
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(loop);
+}
+
+setInterval(boom,700);
+loop();
+
+/* 🎯 3D smooth */
+const card=document.querySelector(".card");
+
+let tx=0,ty=0,cx=0,cy=0;
+
+document.addEventListener("mousemove",(e)=>{
+  tx=(e.clientX-innerWidth/2)/35;
+  ty=(e.clientY-innerHeight/2)/35;
+});
+
+function anim(){
+  cx+=(tx-cx)*0.06;
+  cy+=(ty-cy)*0.06;
+
+  card.style.transform=`rotateY(${cx}deg) rotateX(${-cy}deg) scale(1.04)`;
+
+  requestAnimationFrame(anim);
+}
+anim();
+
+/* ✨ typing text */
+const msg=[
+"تقبل الله منا ومنكم صالح الأعمال ❤️",
+"عيدكم مبارك سعيد 🌙✨",
+"نسأل الله السعادة والبركة لكم 🌸"
+];
+
+let i=0,j=0;
+let text=document.getElementById("text");
+
+function type(){
+  if(j<msg[i].length){
+    text.innerHTML+=msg[i][j];
+    j++;
+    setTimeout(type,40);
+  }else{
+    setTimeout(()=>{
+      text.innerHTML="";
+      j=0;
+      i=(i+1)%msg.length;
+      type();
+    },2000);
+  }
+}
+type();
+
+</script>
+
+</body>
+</html>
